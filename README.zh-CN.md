@@ -1,5 +1,7 @@
 # magpie-privacy-cn
 
+[![npm](https://img.shields.io/npm/v/magpie-privacy-cn.svg)](https://www.npmjs.com/package/magpie-privacy-cn)
+
 给 [Magpie](https://github.com/yetone/magpie) 的本机隐私模型协议增加中国大陆结构化标识符识别：
 
 - 统一社会信用代码（校验位）
@@ -48,6 +50,12 @@ magpie plugin options magpie-privacy-cn $o
 也可以在 Plugins 页面的 **Options** 编辑器中把示例里的 `/ABSOLUTE/PATH/TO/magpie-privacy-cn/weights` 换成实际路径。
 
 然后打开 **Settings → Privacy**，在本地模型列表中选择 **Magpie Privacy CN** 并启用。
+
+## 商城展示
+
+已发布到 npm：`magpie-privacy-cn`；并已提交到 Magpie 社区插件列表（[magpie-community/plugins#2501](https://github.com/magpie-community/plugins/pull/2501)），名称为 **Magpie Privacy CN**。
+
+Magpie 的插件 registry 目前没有隐私模型分类，因此条目会显示在 **Gateway middleware** 下。这只影响页面分组：包本身声明的是 `magpie.privacyModels`，没有 `main` 或 `exports`，Magpie 只会把它作为 **Settings → Privacy** 里的本地隐私模型加载。
 
 ## 重要限制
 

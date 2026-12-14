@@ -1,5 +1,7 @@
 # magpie-privacy-cn
 
+[![npm](https://img.shields.io/npm/v/magpie-privacy-cn.svg)](https://www.npmjs.com/package/magpie-privacy-cn)
+
 An offline, deterministic privacy model for [Magpie](https://github.com/yetone/magpie). It adds structured identifiers common in mainland China:
 
 - Unified Social Credit Codes (checksum validated)
@@ -48,6 +50,12 @@ magpie plugin options magpie-privacy-cn $o
 You can also use the **Options** editor on the Plugins page and replace `/ABSOLUTE/PATH/TO/magpie-privacy-cn/weights` with the real path.
 
 Then open **Settings → Privacy**, choose **Magpie Privacy CN** and turn the local model on.
+
+## Marketplace
+
+Published on npm as `magpie-privacy-cn` and submitted to Magpie's community plugin list ([magpie-community/plugins#2501](https://github.com/magpie-community/plugins/pull/2501)) as **Magpie Privacy CN**.
+
+Magpie's registry has no privacy-model category yet, so the listing appears under **Gateway middleware**. That is only where the page groups it: the package declares `magpie.privacyModels` and has no `main` or `exports`, so Magpie loads it only as a local privacy model in **Settings → Privacy**.
 
 ## Limits
 
