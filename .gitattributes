@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.exe binary
+bin/detect text eol=lf
+*.sh text eol=lf

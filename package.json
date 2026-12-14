@@ -1,0 +1,65 @@
+{
+  "name": "magpie-privacy-cn",
+  "version": "0.1.0",
+  "description": "Offline Chinese structured-identifier detector for Magpie's local privacy-model protocol.",
+  "license": "MIT",
+  "author": "liuarui",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liuarui/magpie-privacy-cn.git"
+  },
+  "homepage": "https://github.com/liuarui/magpie-privacy-cn#readme",
+  "bugs": {
+    "url": "https://github.com/liuarui/magpie-privacy-cn/issues"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "privacy",
+    "pii",
+    "china",
+    "chinese",
+    "uscc",
+    "license-plate",
+    "id-card",
+    "landline"
+  ],
+  "files": [
+    "bin",
+    "weights",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "go test ./...",
+    "build": "node scripts/build-all.mjs",
+    "check": "node scripts/check-package.mjs",
+    "check:install": "node scripts/test-package.mjs",
+    "prepublishOnly": "npm test && npm run build && npm run check && npm run check:install"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "magpie": {
+    "privacyModels": {
+      "command": "bin/detect",
+      "args": [
+        "--quiet"
+      ]
+    },
+    "options": {
+      "models": [
+        {
+          "id": "cn-v1",
+          "name": "Magpie Privacy CN",
+          "path": "/ABSOLUTE/PATH/TO/magpie-privacy-cn/weights",
+          "minScore": 0.5
+        }
+      ]
+    }
+  }
+}

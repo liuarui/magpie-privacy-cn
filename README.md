@@ -1,0 +1,92 @@
+# magpie-privacy-cn
+
+An offline, deterministic privacy model for [Magpie](https://github.com/yetone/magpie). It adds structured identifiers common in mainland China:
+
+- Unified Social Credit Codes (checksum validated)
+- Mainland China vehicle plates, including new-energy plates
+- 15- and 18-digit resident ID numbers (province, date and checksum validated)
+- Mainland landlines (area code and local number)
+- Email addresses with a non-ASCII local part (compatibility mapping)
+
+The detector has no model weights, makes no network requests and keeps no state. It reads the texts Magpie sends on stdin and returns UTF-8 byte offsets over Magpie's `privacyModels` protocol.
+
+Requires Magpie v0.1.4753 or newer, the first release line with `privacyModels` plugin support.
+
+## Install
+
+Install the package by name:
+
+```sh
+magpie plugin add magpie-privacy-cn
+```
+
+You can also use **Plugins → Install** in Magpie and enter `magpie-privacy-cn`.
+
+Magpie requires an absolute model path, and that directory must already exist. The package's `weights` directory is that placeholder; the detector never reads or writes it.
+
+Linux, macOS and Windows (Git Bash or a POSIX shell):
+
+```sh
+p="$HOME/.config/magpie/plugins/node_modules/magpie-privacy-cn/weights"
+test -d "$p"
+magpie plugin options magpie-privacy-cn \
+  "{\"models\":[{\"id\":\"cn-v1\",\"name\":\"Magpie Privacy CN\",\"path\":\"$p\",\"minScore\":0.5}]}"
+```
+
+If `XDG_CONFIG_HOME` is set, use `$XDG_CONFIG_HOME/magpie` instead of `$HOME/.config/magpie`. In portable mode, Magpie keeps its data in `data/` beside the app, so the path is `<portable-data>/plugins/node_modules/magpie-privacy-cn/weights`.
+
+Windows PowerShell:
+
+```powershell
+$p = Join-Path $HOME ".config\magpie\plugins\node_modules\magpie-privacy-cn\weights"
+if (-not (Test-Path $p)) { throw "weights path not found: $p" }
+$o = @{ models = @(@{ id = "cn-v1"; name = "Magpie Privacy CN"; path = $p; minScore = 0.5 }) } |
+  ConvertTo-Json -Compress -Depth 5
+magpie plugin options magpie-privacy-cn $o
+```
+
+You can also use the **Options** editor on the Plugins page and replace `/ABSOLUTE/PATH/TO/magpie-privacy-cn/weights` with the real path.
+
+Then open **Settings → Privacy**, choose **Magpie Privacy CN** and turn the local model on.
+
+## Limits
+
+Magpie uses the selected privacy model in place of the currently selected local neural model; it does not add two models together. This plugin is a deterministic detector, not a free-text name or address model. If you rely on the built-in model for names and addresses, keep it selected, or use this plugin only when structured identifiers are the priority. Magpie's own redaction rules still run and may win over a plugin span.
+
+Magpie currently requires an ASCII-leading span for `private_email`. An email whose local part contains Chinese is therefore reported as `private_address`, so it is still masked, but its placeholder reads `ADDRESS`. This is a compatibility mapping, not native Magpie email support.
+
+## Labels
+
+| Value | Protocol label | Magpie placeholder |
+| --- | --- | --- |
+| Unified Social Credit Code | `account_number` | `ACCOUNT` |
+| Mainland vehicle plate | `account_number` | `ACCOUNT` |
+| Resident ID | `account_number` | `ID_CARD` (Magpie's built-in ID rule usually wins) |
+| Landline | `private_phone` | `PHONE` |
+| Non-ASCII email | `private_address` | `ADDRESS` |
+
+## Platforms
+
+The npm package ships macOS, Linux and Windows binaries for amd64 and arm64. On macOS and Linux, `bin/detect` is a small POSIX shell launcher that runs the matching binary next to it. On Windows, Magpie resolves `bin/detect` to `bin/detect.exe`, which is the x64 build; Windows on ARM runs it under x64 emulation. No Node, Bun or Python runtime is needed.
+
+## Update and remove
+
+```sh
+magpie plugin update
+magpie plugin rm magpie-privacy-cn
+```
+
+Removing the package removes the placeholder `weights` directory with it. If the plugin was the selected privacy model, choose another model in **Settings → Privacy** afterwards.
+
+## Development
+
+```sh
+npm test
+npm run build
+npm run check
+npm run check:install
+```
+
+`npm run build` rebuilds all six binaries and regenerates `bin/SHA256SUMS`. `npm run check:install` packs the tarball, installs it into a temporary project and speaks the real protocol to the installed launcher.
+
+The package is MIT-licensed. Magpie's own privacy rules remain in force.

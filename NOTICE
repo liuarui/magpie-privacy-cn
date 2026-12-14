@@ -1,0 +1,5 @@
+magpie-privacy-cn is an independent Magpie privacy-model plugin.
+
+It contains no code or model weights from Magpie or OpenAI. The detector is
+deterministic and runs locally. Magpie is MIT-licensed; this package is
+MIT-licensed as well.

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Magpie Privacy CN">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#134e4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <path d="M64 18l34 13v27c0 22-14 39-34 50-20-11-34-28-34-50V31z" fill="none" stroke="#a7f3d0" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="64" cy="43" r="5" fill="#5eead4"/>
+  <rect x="40" y="56" width="48" height="10" rx="5" fill="#a7f3d0"/>
+  <rect x="40" y="74" width="32" height="10" rx="5" fill="#5eead4"/>
+</svg>
