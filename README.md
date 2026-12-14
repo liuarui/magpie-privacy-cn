@@ -97,4 +97,6 @@ npm run check:install
 
 `npm run build` rebuilds all six binaries and regenerates `bin/SHA256SUMS`. `npm run check:install` packs the tarball, installs it into a temporary project and speaks the real protocol to the installed launcher.
 
+Releases are published by `.github/workflows/release.yml` when a `v*` tag is pushed. The workflow builds `bin/` from the tagged commit and publishes with npm provenance, so each npm version can be traced back to its commit and workflow run. `bin/` is not committed.
+
 The package is MIT-licensed. Magpie's own privacy rules remain in force.

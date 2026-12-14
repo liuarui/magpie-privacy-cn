@@ -97,4 +97,6 @@ npm run check:install
 
 `npm run build` 会重建六个二进制并重新生成 `bin/SHA256SUMS`。`npm run check:install` 会打包 tarball、安装到临时项目，并用真实协议调用安装后的启动器。
 
+发布由 `.github/workflows/release.yml` 在推送 `v*` tag 时执行：工作流从该 tag 的提交构建 `bin/`，并带 npm provenance 发布，因此每个 npm 版本都能追溯到对应的提交和工作流运行。`bin/` 不纳入版本库。
+
 本项目使用 MIT 许可证。Magpie 自己的隐私规则仍然生效。
