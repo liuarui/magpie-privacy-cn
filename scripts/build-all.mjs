@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process"
-import { chmod, copyFile, mkdir, readFile } from "node:fs/promises"
+import { chmod, copyFile, mkdir, readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -8,6 +8,41 @@ const pkg = JSON.parse(await readFile(join(root, "package.json"), "utf8"))
 const bin = join(root, "bin")
 
 await mkdir(bin, { recursive: true })
+
+// The POSIX launcher picks the binary for this platform. It is built here
+// rather than committed so every file in bin/ comes from the tagged source.
+const launcher = `#!/bin/sh
+set -eu
+
+dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+case "$(uname -s)" in
+Darwin) os=darwin ;;
+Linux) os=linux ;;
+*)
+\techo "${pkg.name}: unsupported OS: $(uname -s)" >&2
+\texit 1
+\t;;
+esac
+
+case "$(uname -m)" in
+arm64|aarch64) arch=arm64 ;;
+x86_64|amd64) arch=amd64 ;;
+*)
+\techo "${pkg.name}: unsupported architecture: $(uname -m)" >&2
+\texit 1
+\t;;
+esac
+
+bin="$dir/${pkg.name}-$os-$arch"
+if [ ! -x "$bin" ]; then
+\techo "${pkg.name}: missing $os-$arch binary: $bin" >&2
+\texit 1
+fi
+
+exec "$bin" "$@"
+`
+await writeFile(join(bin, "detect"), launcher)
 
 const targets = [
   ["darwin", "arm64"],
