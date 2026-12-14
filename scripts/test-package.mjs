@@ -6,7 +6,12 @@ import { fileURLToPath } from "node:url"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
 const pkg = JSON.parse(await readFile(join(root, "package.json"), "utf8"))
-const npm = process.platform === "win32" ? "npm.cmd" : "npm"
+const npmCli = process.env.npm_execpath
+const npm = npmCli
+  ? { command: process.execPath, prefix: [npmCli] }
+  : process.platform === "win32"
+    ? { command: process.env.ComSpec || "cmd.exe", prefix: ["/d", "/s", "/c", "npm"] }
+    : { command: "npm", prefix: [] }
 const work = await mkdtemp(join(tmpdir(), "magpie-privacy-pack-"))
 const childEnv = { ...process.env, npm_config_update_notifier: "false" }
 delete childEnv.npm_config_dry_run
@@ -17,7 +22,7 @@ const fail = (message) => {
 }
 
 try {
-  execFileSync(npm, ["pack", "--ignore-scripts", "--pack-destination", work], {
+  execFileSync(npm.command, [...npm.prefix, "pack", "--ignore-scripts", "--pack-destination", work], {
     cwd: root,
     env: childEnv,
     stdio: ["ignore", "ignore", "inherit"],
@@ -29,8 +34,8 @@ try {
   await mkdir(app)
   await writeFile(join(app, "package.json"), JSON.stringify({ name: "magpie-privacy-probe", private: true }))
   execFileSync(
-    npm,
-    ["install", "--ignore-scripts", "--no-audit", "--no-fund", "--no-package-lock", join(work, tarball)],
+    npm.command,
+    [...npm.prefix, "install", "--ignore-scripts", "--no-audit", "--no-fund", "--no-package-lock", join(work, tarball)],
     { cwd: app, stdio: ["ignore", "ignore", "inherit"], env: childEnv },
   )
 
