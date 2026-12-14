@@ -32,7 +32,7 @@ Linux, macOS and Windows (Git Bash or a POSIX shell):
 p="$HOME/.config/magpie/plugins/node_modules/magpie-privacy-cn/weights"
 test -d "$p"
 magpie plugin options magpie-privacy-cn \
-  "{\"models\":[{\"id\":\"cn-v1\",\"name\":\"Magpie Privacy CN\",\"path\":\"$p\",\"minScore\":0.5}]}"
+  "{\"models\":[{\"id\":\"cn-v1\",\"name\":\"Silence\",\"path\":\"$p\",\"minScore\":0.5}]}"
 ```
 
 If `XDG_CONFIG_HOME` is set, use `$XDG_CONFIG_HOME/magpie` instead of `$HOME/.config/magpie`. In portable mode, Magpie keeps its data in `data/` beside the app, so the path is `<portable-data>/plugins/node_modules/magpie-privacy-cn/weights`.
@@ -42,18 +42,18 @@ Windows PowerShell:
 ```powershell
 $p = Join-Path $HOME ".config\magpie\plugins\node_modules\magpie-privacy-cn\weights"
 if (-not (Test-Path $p)) { throw "weights path not found: $p" }
-$o = @{ models = @(@{ id = "cn-v1"; name = "Magpie Privacy CN"; path = $p; minScore = 0.5 }) } |
+$o = @{ models = @(@{ id = "cn-v1"; name = "Silence"; path = $p; minScore = 0.5 }) } |
   ConvertTo-Json -Compress -Depth 5
 magpie plugin options magpie-privacy-cn $o
 ```
 
 You can also use the **Options** editor on the Plugins page and replace `/ABSOLUTE/PATH/TO/magpie-privacy-cn/weights` with the real path.
 
-Then open **Settings → Privacy**, choose **Magpie Privacy CN** and turn the local model on.
+Then open **Settings → Privacy**, choose **Silence** and turn the local model on.
 
 ## Marketplace
 
-Published on npm as `magpie-privacy-cn` and submitted to Magpie's community plugin list ([magpie-community/plugins#2501](https://github.com/magpie-community/plugins/pull/2501)) as **Magpie Privacy CN**.
+Published on npm as `magpie-privacy-cn` and submitted to Magpie's community plugin list ([magpie-community/plugins#2501](https://github.com/magpie-community/plugins/pull/2501)) as **Silence**.
 
 Magpie's registry has no privacy-model category yet, so the listing appears under **Gateway middleware**. That is only where the page groups it: the package declares `magpie.privacyModels` and has no `main` or `exports`, so Magpie loads it only as a local privacy model in **Settings → Privacy**.
 

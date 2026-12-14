@@ -1,6 +1,6 @@
 {
   "name": "magpie-privacy-cn",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Offline Chinese structured-identifier detector for Magpie's local privacy-model protocol.",
   "license": "MIT",
   "author": "liuarui",
@@ -55,7 +55,7 @@
       "models": [
         {
           "id": "cn-v1",
-          "name": "Magpie Privacy CN",
+          "name": "Silence",
           "path": "/ABSOLUTE/PATH/TO/magpie-privacy-cn/weights",
           "minScore": 0.5
         }

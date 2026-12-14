@@ -32,7 +32,7 @@ Linux、macOS 和 Windows（Git Bash 或 POSIX shell）：
 p="$HOME/.config/magpie/plugins/node_modules/magpie-privacy-cn/weights"
 test -d "$p"
 magpie plugin options magpie-privacy-cn \
-  "{\"models\":[{\"id\":\"cn-v1\",\"name\":\"Magpie Privacy CN\",\"path\":\"$p\",\"minScore\":0.5}]}"
+  "{\"models\":[{\"id\":\"cn-v1\",\"name\":\"Silence\",\"path\":\"$p\",\"minScore\":0.5}]}"
 ```
 
 如果设置了 `XDG_CONFIG_HOME`，把 `$HOME/.config` 换成 `$XDG_CONFIG_HOME`。便携版把数据放在程序旁的 `data/`，路径为 `<便携数据目录>/plugins/node_modules/magpie-privacy-cn/weights`。
@@ -42,18 +42,18 @@ Windows PowerShell：
 ```powershell
 $p = Join-Path $HOME ".config\magpie\plugins\node_modules\magpie-privacy-cn\weights"
 if (-not (Test-Path $p)) { throw "weights path not found: $p" }
-$o = @{ models = @(@{ id = "cn-v1"; name = "Magpie Privacy CN"; path = $p; minScore = 0.5 }) } |
+$o = @{ models = @(@{ id = "cn-v1"; name = "Silence"; path = $p; minScore = 0.5 }) } |
   ConvertTo-Json -Compress -Depth 5
 magpie plugin options magpie-privacy-cn $o
 ```
 
 也可以在 Plugins 页面的 **Options** 编辑器中把示例里的 `/ABSOLUTE/PATH/TO/magpie-privacy-cn/weights` 换成实际路径。
 
-然后打开 **Settings → Privacy**，在本地模型列表中选择 **Magpie Privacy CN** 并启用。
+然后打开 **Settings → Privacy**，在本地模型列表中选择 **Silence** 并启用。
 
 ## 商城展示
 
-已发布到 npm：`magpie-privacy-cn`；并已提交到 Magpie 社区插件列表（[magpie-community/plugins#2501](https://github.com/magpie-community/plugins/pull/2501)），名称为 **Magpie Privacy CN**。
+已发布到 npm：`magpie-privacy-cn`；并已提交到 Magpie 社区插件列表（[magpie-community/plugins#2501](https://github.com/magpie-community/plugins/pull/2501)），展示名称为 **Silence**。
 
 Magpie 的插件 registry 目前没有隐私模型分类，因此条目会显示在 **Gateway middleware** 下。这只影响页面分组：包本身声明的是 `magpie.privacyModels`，没有 `main` 或 `exports`，Magpie 只会把它作为 **Settings → Privacy** 里的本地隐私模型加载。
 
