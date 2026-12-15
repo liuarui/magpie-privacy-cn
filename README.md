@@ -55,7 +55,7 @@ Then open **Settings → Privacy**, choose **Silencer** and turn the local model
 
 Published on npm as `magpie-privacy-cn` and submitted to Magpie's community plugin list ([magpie-community/plugins#2501](https://github.com/magpie-community/plugins/pull/2501)) as **Silencer**.
 
-Magpie's registry has no privacy-model category yet, so the listing appears under **Gateway middleware**. That is only where the page groups it: the package declares `magpie.privacyModels` and has no `main` or `exports`, so Magpie loads it only as a local privacy model in **Settings → Privacy**.
+The registry now has a `privacy` kind, so the listing appears under **Privacy** on Magpie v0.1.6493 or newer ([yetone/magpie#10170](https://github.com/yetone/magpie/issues/10170)). The package declares `magpie.privacyModels` and has no `main` or `exports`, so Magpie loads it only as a local privacy model in **Settings → Privacy**.
 
 ## Limits
 

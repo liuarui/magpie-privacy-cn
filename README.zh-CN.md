@@ -55,7 +55,7 @@ magpie plugin options magpie-privacy-cn $o
 
 已发布到 npm：`magpie-privacy-cn`；并已提交到 Magpie 社区插件列表（[magpie-community/plugins#2501](https://github.com/magpie-community/plugins/pull/2501)），展示名称为 **Silencer**。
 
-Magpie 的插件 registry 目前没有隐私模型分类，因此条目会显示在 **Gateway middleware** 下。这只影响页面分组：包本身声明的是 `magpie.privacyModels`，没有 `main` 或 `exports`，Magpie 只会把它作为 **Settings → Privacy** 里的本地隐私模型加载。
+Magpie 的插件 registry 现在有 `privacy` 分类，因此在 Magpie v0.1.6493 或更新版本中，条目会显示在 **Privacy** 下（[yetone/magpie#10170](https://github.com/yetone/magpie/issues/10170)）。包本身声明的是 `magpie.privacyModels`，没有 `main` 或 `exports`，Magpie 只会把它作为 **Settings → Privacy** 里的本地隐私模型加载。
 
 ## 重要限制
 
