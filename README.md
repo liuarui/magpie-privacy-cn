@@ -2,17 +2,27 @@
 
 [![npm](https://img.shields.io/npm/v/magpie-privacy-cn.svg)](https://www.npmjs.com/package/magpie-privacy-cn)
 
-An offline, deterministic privacy model for [Magpie](https://github.com/yetone/magpie). It adds structured identifiers common in mainland China:
+An offline, deterministic privacy plugin for [Magpie](https://github.com/yetone/magpie). It adds structured identifiers common in Chinese and cross-border workflows:
 
 - Unified Social Credit Codes (checksum validated)
 - Mainland China vehicle plates, including new-energy plates
 - 15- and 18-digit resident ID numbers (province, date and checksum validated)
+- Hong Kong Identity Card numbers (bracketed or labelled, checksum validated)
+- Taiwan national ID and new ARC numbers (checksum validated)
 - Mainland landlines (area code and local number)
 - Email addresses with a non-ASCII local part (compatibility mapping)
+- Vehicle Identification Numbers (17 characters, ISO 3779 check digit)
+- IMEI numbers after an IMEI label (Luhn checked)
+- One-time verification codes after Chinese or English labels
+- WeChat IDs (微信号, vx, wx, WeChat ID, wxid_…)
+- QQ numbers and QQ group numbers
+- ICCIDs after an ICCID/SIM label, or unlabelled Chinese `8986…` numbers (Luhn checked)
+- Card security codes (CVV/CVC) after a card or security-code label
+- Travel documents after a permit label: Home Return Permit, Taiwan Compatriot Permit, and mainland travel permits for Hong Kong, Macau and Taiwan
 
-The detector has no model weights, makes no network requests and keeps no state. It reads the texts Magpie sends on stdin and returns UTF-8 byte offsets over Magpie's `privacyModels` protocol.
+The detector has no model weights, makes no network requests and keeps no state. It reads the texts Magpie sends on stdin and returns UTF-8 byte offsets over Magpie's privacy protocol (`privacyRules` and, on older releases, `privacyModels`).
 
-Requires Magpie v0.1.4753 or newer, the first release line with `privacyModels` plugin support.
+Requires Magpie v0.1.4753 or newer for legacy `privacyModels` mode; `privacyRules` mode needs a Magpie release with rule-pack support ([yetone/magpie#10262](https://github.com/yetone/magpie/issues/10262)).
 
 ## Install
 
@@ -23,6 +33,12 @@ magpie plugin add magpie-privacy-cn
 ```
 
 You can also use **Plugins → Install** in Magpie and enter `magpie-privacy-cn`.
+
+### Magpie with `privacyRules`
+
+Magpie versions that support `magpie.privacyRules` load this package as a rule pack. In **Settings → Privacy**, turn on **Mask personal data**, then turn on **Silencer** and enable the individual categories you want. Turning on the group switch enables every category at once; you can also enable only the ones you need. The rule pack runs only while **Mask personal data** is on. No weights path and no model selection are needed.
+
+### Older Magpie releases
 
 Magpie requires an absolute model path, and that directory must already exist. The package's `weights` directory is that placeholder; the detector never reads or writes it.
 
@@ -53,25 +69,37 @@ Then open **Settings → Privacy**, choose **Silencer** and turn the local model
 
 ## Marketplace
 
-Published on npm as `magpie-privacy-cn` and submitted to Magpie's community plugin list ([magpie-community/plugins#2501](https://github.com/magpie-community/plugins/pull/2501)) as **Silencer**.
+Published on npm as `magpie-privacy-cn` and listed in Magpie's community plugin list ([magpie-community/plugins#2501](https://github.com/magpie-community/plugins/pull/2501)) as **Silencer**.
 
-The registry now has a `privacy` kind, so the listing appears under **Privacy** on Magpie v0.1.6493 or newer ([yetone/magpie#10170](https://github.com/yetone/magpie/issues/10170)). The package declares `magpie.privacyModels` and has no `main` or `exports`, so Magpie loads it only as a local privacy model in **Settings → Privacy**.
+The registry now has a `privacy` kind, so the listing appears under **Privacy** on Magpie v0.1.6493 or newer ([yetone/magpie#10170](https://github.com/yetone/magpie/issues/10170)). The package has no `main` or `exports`, so Magpie loads it only for its privacy features in **Settings → Privacy**. It declares both `magpie.privacyRules` and `magpie.privacyModels`: new Magpie uses the rule pack, while older Magpie falls back to the local model.
 
 ## Limits
 
-Magpie uses the selected privacy model in place of the currently selected local neural model; it does not add two models together. This plugin is a deterministic detector, not a free-text name or address model. If you rely on the built-in model for names and addresses, keep it selected, or use this plugin only when structured identifiers are the priority. Magpie's own redaction rules still run and may win over a plugin span.
+In `privacyModels` mode, Magpie uses the selected privacy model in place of the currently selected local neural model; it does not add two models together. In `privacyRules` mode, each category is an independent switch under **Mask personal data**. This plugin is a deterministic detector, not a free-text name or address model. Magpie's own redaction rules still run and may win over a plugin span. The plugin focuses on gaps rather than duplicating Magpie's built-in rules for API keys, generic passwords, bank cards, passports and mainland mobile numbers. Hong Kong IDs without parentheses require an explicit label; Taiwan IDs cover the national format (1/2) and the new ARC format (8/9).
 
-Magpie currently requires an ASCII-leading span for `private_email`. An email whose local part contains Chinese is therefore reported as `private_address`, so it is still masked, but its placeholder reads `ADDRESS`. This is a compatibility mapping, not native Magpie email support.
+In legacy `privacyModels` mode, Magpie requires an ASCII-leading span for `private_email`. An email whose local part contains Chinese is therefore reported as `private_address`, so it is still masked, but its placeholder reads `ADDRESS`. In `privacyRules` mode it is reported as `EMAIL_CN`.
+
+Legacy `privacyModels` support is best-effort. Older Magpie releases pass model spans through neural-model post-filters that can discard newer categories such as OTP/CVV, VIN, IMEI, ICCID, QQ, WeChat and travel documents. Use `privacyRules` for the full rule set.
 
 ## Labels
 
-| Value | Protocol label | Magpie placeholder |
+| Value | `privacyRules` label | Legacy `privacyModels` mapping (best effort) |
 | --- | --- | --- |
-| Unified Social Credit Code | `account_number` | `ACCOUNT` |
-| Mainland vehicle plate | `account_number` | `ACCOUNT` |
-| Resident ID | `account_number` | `ID_CARD` (Magpie's built-in ID rule usually wins) |
-| Landline | `private_phone` | `PHONE` |
-| Non-ASCII email | `private_address` | `ADDRESS` |
+| Unified Social Credit Code | `USCC` | `account_number` |
+| Resident ID | `ID_CARD` | `account_number` |
+| Hong Kong Identity Card | `HKID` | `account_number` |
+| Taiwan national ID / new ARC | `TW_ID` | `account_number` |
+| Mainland vehicle plate | `PLATE` | `account_number` |
+| Landline | `LANDLINE` | `private_phone` |
+| Non-ASCII email | `EMAIL_CN` | `private_address` |
+| Vehicle Identification Number | `VIN` | `account_number` |
+| IMEI | `IMEI` | `account_number` |
+| ICCID / SIM card number | `ICCID` | `account_number` |
+| One-time verification code | `OTP` | `secret` |
+| Card security code (CVV/CVC) | `CVV` | `secret` |
+| WeChat ID | `WECHAT_ID` | `account_number` |
+| QQ number | `QQ` | `account_number` |
+| Travel document | `TRAVEL_DOCUMENT` | `account_number` |
 
 ## Platforms
 

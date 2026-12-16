@@ -19,6 +19,35 @@ if (pkg.publishConfig?.registry !== "https://registry.npmjs.org/") fail("publish
 const launcher = pkg.magpie?.privacyModels
 if (launcher?.command !== "bin/detect") fail("privacyModels.command must be bin/detect")
 if (!launcher?.args?.includes("--quiet")) fail("privacyModels.args must include --quiet")
+const localizedText = (value) => {
+  if (typeof value === "string") return value.trim().length > 0
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false
+  const entries = Object.values(value)
+  return entries.length > 0 && entries.every((text) => typeof text === "string") && entries.some((text) => text.trim().length > 0)
+}
+const rules = pkg.magpie?.privacyRules
+if (rules?.command !== "bin/detect") fail("privacyRules.command must be bin/detect")
+if (!rules?.args?.includes("--rules")) fail("privacyRules.args must include --rules")
+if (!localizedText(rules?.name)) fail("privacyRules.name must not be empty")
+if (!Array.isArray(rules?.categories) || rules.categories.length === 0) {
+  fail("privacyRules.categories must not be empty")
+} else {
+  const ids = new Set()
+  const labels = new Set()
+  for (const category of rules.categories) {
+    if (!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(category.id ?? "")) fail(`invalid privacyRules category id: ${category.id}`)
+    if (!/^[A-Z][A-Z0-9_]{0,23}$/.test(category.label ?? "")) {
+      fail(`invalid privacyRules category label: ${category.label}`)
+    }
+    if (ids.has(category.id)) fail(`duplicate privacyRules category id: ${category.id}`)
+    if (labels.has(category.label)) fail(`duplicate privacyRules category label: ${category.label}`)
+    if (!localizedText(category.name)) fail(`missing name for category ${category.id}`)
+    if (!localizedText(category.summary)) fail(`missing summary for category ${category.id}`)
+    if (category.on !== undefined && typeof category.on !== "boolean") fail(`invalid on for category ${category.id}`)
+    ids.add(category.id)
+    labels.add(category.label)
+  }
+}
 const example = pkg.magpie?.options?.models?.[0]
 if (!example?.path?.startsWith("/")) fail("options example must show an absolute model path")
 if (!example?.path?.endsWith("/magpie-privacy-cn/weights")) fail("options example must end at the package's weights directory")

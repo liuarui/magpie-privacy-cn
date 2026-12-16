@@ -2,17 +2,27 @@
 
 [![npm](https://img.shields.io/npm/v/magpie-privacy-cn.svg)](https://www.npmjs.com/package/magpie-privacy-cn)
 
-给 [Magpie](https://github.com/yetone/magpie) 的本机隐私模型协议增加中国大陆结构化标识符识别：
+给 [Magpie](https://github.com/yetone/magpie) 的隐私模型与规则包协议增加中国及跨境场景的结构化敏感信息识别：
 
 - 统一社会信用代码（校验位）
 - 中国大陆车牌（含新能源车牌）
 - 18 位、15 位身份证（省市、日期、校验位）
+- 香港身份证号（带括号或明确标签，校验位）
+- 台湾身份证号与新式居留证统一证号（校验位）
 - 中国大陆座机（区号、本地号码）
 - 含中文的邮箱（兼容映射，见下）
+- 车架号 VIN（17 位，ISO 3779 校验位）
+- IMEI（带 IMEI 标注，Luhn 校验）
+- 短信、动态与一次性验证码（中文/英文标注）
+- 微信号（微信号、vx、wx、WeChat ID、wxid_…）
+- QQ 号与 QQ 群号
+- ICCID（带 ICCID/SIM 标注，或 8986 开头的 19/20 位中国 SIM 卡号，Luhn 校验）
+- 银行卡安全码 CVV/CVC（中文/英文标注）
+- 出入境证件（回乡证、台胞证、往来港澳台通行证）
 
-检测器不联网、不上传文本、没有模型权重，也不保存状态。它只读取 Magpie 通过 stdin 发来的文本，并按 `privacyModels` 协议返回 UTF-8 字节偏移。
+检测器不联网、不上传文本、没有模型权重，也不保存状态。它只读取 Magpie 通过 stdin 发来的文本，并按 Magpie 的隐私协议（`privacyRules`，旧版本走 `privacyModels`）返回 UTF-8 字节偏移。
 
-需要 Magpie v0.1.4753 或更新版本；这是首个支持 `privacyModels` 插件的版本线。
+旧版 `privacyModels` 模式需要 Magpie v0.1.4753 或更新版本；`privacyRules` 模式需要包含规则包支持的 Magpie 版本（[yetone/magpie#10262](https://github.com/yetone/magpie/issues/10262)）。
 
 ## 安装
 
@@ -23,6 +33,12 @@ magpie plugin add magpie-privacy-cn
 ```
 
 也可以在 Magpie 的 **Plugins → Install** 中填入 `magpie-privacy-cn`。
+
+### 支持 `privacyRules` 的 Magpie
+
+支持 `magpie.privacyRules` 的 Magpie 会把本包作为规则包加载。在 **Settings → Privacy** 先打开 **「脱敏个人信息」**，再开启 **Silencer** 分组，并按需打开里面的具体分类即可；打开分组总开关会一次启用全部分类，也可以只开需要的几项。规则包仅在「脱敏个人信息」开启时运行。不需要配置 weights 路径，也不需要选择本地模型。
+
+### 旧版 Magpie
 
 Magpie 要求模型路径是**绝对路径**，并且目录必须已经存在。包内的 `weights` 就是这个占位目录；检测器不会读取或写入它。
 
@@ -53,25 +69,37 @@ magpie plugin options magpie-privacy-cn $o
 
 ## 商城展示
 
-已发布到 npm：`magpie-privacy-cn`；并已提交到 Magpie 社区插件列表（[magpie-community/plugins#2501](https://github.com/magpie-community/plugins/pull/2501)），展示名称为 **Silencer**。
+已发布到 npm：`magpie-privacy-cn`；并已收录到 Magpie 社区插件列表（[magpie-community/plugins#2501](https://github.com/magpie-community/plugins/pull/2501)），展示名称为 **Silencer**。
 
-Magpie 的插件 registry 现在有 `privacy` 分类，因此在 Magpie v0.1.6493 或更新版本中，条目会显示在 **Privacy** 下（[yetone/magpie#10170](https://github.com/yetone/magpie/issues/10170)）。包本身声明的是 `magpie.privacyModels`，没有 `main` 或 `exports`，Magpie 只会把它作为 **Settings → Privacy** 里的本地隐私模型加载。
+Magpie 的插件 registry 现在有 `privacy` 分类，因此在 Magpie v0.1.6493 或更新版本中，条目会显示在 **Privacy** 下（[yetone/magpie#10170](https://github.com/yetone/magpie/issues/10170)）。包本身没有 `main` 或 `exports`，Magpie 只会把它用于 **Settings → Privacy** 的隐私功能。它同时声明了 `magpie.privacyRules` 和 `magpie.privacyModels`：新版 Magpie 使用规则包，旧版回退到本地模型。
 
 ## 重要限制
 
-Magpie 的隐私模型是“当前选中的本地模型”，不是额外的并集。选中本插件后，它会替代当前被选中的神经网络模型；Magpie 自己的脱敏规则仍然运行，并且可能优先于插件返回的 span。本插件是确定性规则检测器，不负责自由文本中的姓名、地址识别。如果你主要依赖内置模型识别姓名/地址，请不要把它换成本插件，或只在明确需要结构化证件、车牌、座机时使用。
+在 `privacyModels` 模式下，Magpie 的隐私模型是“当前选中的本地模型”，不是额外的并集；选中本插件后，它会替代当前被选中的神经网络模型。在 `privacyRules` 模式下，每个分类都是「脱敏个人信息」下的独立开关。本插件是确定性规则检测器，不负责自由文本中的姓名、地址识别。Magpie 自己的脱敏规则仍然运行，并且可能优先于插件返回的 span。插件专注补齐 Magpie 内置规则未覆盖的场景，不重复实现 API 密钥、通用密码、银行卡、普通护照和中国大陆手机号。香港身份证号在无括号时需要明确标签；台湾证件支持国民身份证号（1/2）与新式居留证统一证号（8/9）。
 
-Unicode 邮箱受 Magpie 当前后处理限制：`private_email` 标签要求 span 以 ASCII 字节开头。本插件把包含中文的邮箱整体作为 `private_address` 上报，确保内容被遮蔽，但界面占位符会显示为 `ADDRESS`。这是兼容映射，不是 Magpie 原生邮箱标签支持。
+旧版 `privacyModels` 模式下，Magpie 要求 `private_email` 的 span 以 ASCII 字节开头。本插件因此把包含中文的邮箱整体作为 `private_address` 上报，确保内容被遮蔽，但界面占位符会显示为 `ADDRESS`；`privacyRules` 模式下则上报为 `EMAIL_CN`。
+
+旧版 `privacyModels` 回退是尽力而为：旧版 Magpie 会用神经网络模型的后置校验过滤 span，可能丢弃 OTP/CVV、VIN、IMEI、ICCID、QQ、微信、出入境证件等新增类型。需要完整规则集请使用 `privacyRules`。
 
 ## 输出标签
 
-| 类型 | 协议标签 | Magpie 占位符 |
+| 类型 | `privacyRules` 标签 | 旧版 `privacyModels` 映射（尽力而为） |
 | --- | --- | --- |
-| 统一社会信用代码 | `account_number` | `ACCOUNT` |
-| 中国大陆车牌 | `account_number` | `ACCOUNT` |
-| 身份证 | `account_number` | `ID_CARD`（通常由 Magpie 内置 ID 规则优先生效） |
-| 座机 | `private_phone` | `PHONE` |
-| 中文邮箱 | `private_address` | `ADDRESS` |
+| 统一社会信用代码 | `USCC` | `account_number` |
+| 身份证 | `ID_CARD` | `account_number` |
+| 香港身份证 | `HKID` | `account_number` |
+| 台湾身份证 / 新式居留证 | `TW_ID` | `account_number` |
+| 中国大陆车牌 | `PLATE` | `account_number` |
+| 座机 | `LANDLINE` | `private_phone` |
+| 中文邮箱 | `EMAIL_CN` | `private_address` |
+| 车架号 VIN | `VIN` | `account_number` |
+| IMEI | `IMEI` | `account_number` |
+| ICCID / SIM 卡号 | `ICCID` | `account_number` |
+| 验证码 | `OTP` | `secret` |
+| 银行卡安全码 CVV/CVC | `CVV` | `secret` |
+| 微信号 | `WECHAT_ID` | `account_number` |
+| QQ 号 | `QQ` | `account_number` |
+| 出入境证件 | `TRAVEL_DOCUMENT` | `account_number` |
 
 ## 支持平台
 
