@@ -105,6 +105,8 @@ Legacy `privacyModels` support is best-effort. Older Magpie releases pass model 
 
 The npm package ships macOS, Linux and Windows binaries for amd64 and arm64. On macOS and Linux, `bin/detect` is a small POSIX shell launcher that runs the matching binary next to it. On Windows, Magpie resolves `bin/detect` to `bin/detect.exe`, which is the x64 build; Windows on ARM runs it under x64 emulation. No Node, Bun or Python runtime is needed.
 
+Magpie's local rule check (the **Found in its files** box on a plugin's page) tags compiled executables as **Program file** warnings. Because the package carries every platform's build, all seven executables — `bin/detect.exe` and the six `magpie-privacy-cn-*` binaries — are listed on every computer. The formats it names (Mach-O, ELF, Windows) come from the files' real headers; this is not a misread or a false positive. The check simply cannot read compiled code, so it lists what it cannot inspect. This is expected for this plugin and does not mean the check failed.
+
 ## Update and remove
 
 ```sh

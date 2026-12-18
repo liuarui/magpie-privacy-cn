@@ -105,6 +105,8 @@ Magpie 的插件 registry 现在有 `privacy` 分类，因此在 Magpie v0.1.649
 
 包内带有 macOS、Linux、Windows 的 amd64 / arm64 二进制。macOS 和 Linux 上 `bin/detect` 是 POSIX shell 启动器，会执行同目录下对应平台的二进制；Windows 上 Magpie 会把 `bin/detect` 解析为 `bin/detect.exe`，那是 x64 构建，Windows on ARM 通过 x64 模拟运行。不依赖 Node、Bun 或 Python 运行时。
 
+Magpie 的本地规则检查（插件页面上的「在它的文件里发现」）会把编译后的可执行文件标为「程序文件」警告。由于包内带有所有平台的构建，每台电脑上都会列出这七个可执行文件——`bin/detect.exe` 和六个 `magpie-privacy-cn-*` 二进制。它标出的格式（Mach-O、ELF、Windows）取自文件的真实文件头，不是误判；这项检查读不了编译后的代码，只是把无法检查的文件列出来。对本插件来说这是预期内的提示，不代表检查未通过。
+
 ## 更新与卸载
 
 ```sh
