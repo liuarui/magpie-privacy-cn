@@ -1,7 +1,7 @@
 {
   "name": "magpie-privacy-cn",
-  "version": "0.2.0",
-  "description": "Offline Chinese sensitive-data rules for Magpie's privacy model and rule-pack protocols.",
+  "version": "0.2.1",
+  "description": "Offline Magpie plugin for Chinese identifiers, verification codes, API keys and access tokens.",
   "license": "MIT",
   "author": "liuarui",
   "repository": {
@@ -17,6 +17,9 @@
     "magpie-plugin",
     "privacy",
     "pii",
+    "api-keys",
+    "github",
+    "sub2api",
     "china",
     "chinese",
     "uscc",
@@ -158,6 +161,12 @@
           "name": { "en": "Travel document", "zh": "出入境证件" },
           "summary": { "en": "Home Return Permit, Taiwan Compatriot Permit and mainland travel permits", "zh": "回乡证、台胞证及往来港澳台通行证" },
           "label": "TRAVEL_DOCUMENT"
+        },
+        {
+          "id": "api_key",
+          "name": { "en": "API keys and tokens", "zh": "API 密钥与令牌" },
+          "summary": { "en": "GitHub, Sub2API, GitLab, npm, AI providers and more", "zh": "GitHub、Sub2API、GitLab、npm 和常见 AI 服务等" },
+          "label": "API_KEY"
         }
       ]
     },

@@ -67,11 +67,15 @@ try {
   const plate = "\u7ca4" + "B" + "12345"
   const phone = "010" + "-" + "62345678"
   const email = "\u5f20\u4e09" + "@" + "qq.com"
-  const text = `车辆 ${plate}；座机 ${phone}；邮箱 ${email}。`
+  const github = "ghp_" + "Q7bC".repeat(9)
+  const sub2api = "sk-" + "1a2b3c4d".repeat(8)
+  const text = `车辆 ${plate}；座机 ${phone}；邮箱 ${email}；GitHub ${github}；Sub2API ${sub2api}。`
   const expected = [
     [plate, "account_number"],
     [phone, "private_phone"],
     [email, "private_address"],
+    [github, "secret"],
+    [sub2api, "secret"],
   ]
 
   const legacy = runDetector(launcher, installed, [...legacyArgs, weights], [text, ""])
@@ -117,6 +121,8 @@ try {
     `回乡证：${travel}`,
     `香港身份证：${hkid}`,
     `台湾身份证：${twid}`,
+    `GitHub ${github}`,
+    `Sub2API ${sub2api}`,
   ].join("；")
   const rules = runDetector(rulesLauncher, installed, rulesArgs, [rulesText])
   const rulesExpected = [
@@ -135,6 +141,8 @@ try {
     [travel, "TRAVEL_DOCUMENT"],
     [hkid, "HKID"],
     [twid, "TW_ID"],
+    [github, "API_KEY"],
+    [sub2api, "API_KEY"],
   ]
   const rulesFirst = rules.results[0]
   if (rulesFirst.length !== rulesExpected.length) {
@@ -165,7 +173,7 @@ try {
   }
 
   console.log(`packed ${tarball} and ran ${hello.id}`)
-  console.log(first.map((span) => `${span.label}: ${span.value}`).join("\n"))
+  console.log(`Verified ${first.length} model spans and ${manifestLabels.length} rule categories`)
 } finally {
   await rm(work, { recursive: true, force: true })
 }

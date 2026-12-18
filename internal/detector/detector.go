@@ -38,6 +38,7 @@ type Labels struct {
 	TravelDocument string
 	HKID           string
 	TWID           string
+	APIKey         string
 }
 
 // LegacyLabels are the privacyModels names Magpie understands. Older Magpie
@@ -60,6 +61,7 @@ func LegacyLabels() Labels {
 		TravelDocument: LabelAccount,
 		HKID:           LabelAccount,
 		TWID:           LabelAccount,
+		APIKey:         LabelSecret,
 	}
 }
 
@@ -81,6 +83,7 @@ func RuleLabels() Labels {
 		TravelDocument: "TRAVEL_DOCUMENT",
 		HKID:           "HKID",
 		TWID:           "TW_ID",
+		APIKey:         "API_KEY",
 	}
 }
 
@@ -174,6 +177,7 @@ func (d *Detector) Scan(text string) []Span {
 	found = append(found, scanLandlines(text, d.labels.Landline)...)
 	found = append(found, scanUnicodeEmails(text, d.labels.Email)...)
 	found = append(found, scanPlates(text, d.labels.Plate)...)
+	found = append(found, scanAPIKeys(text, d.labels.APIKey)...)
 	return choose(found)
 }
 
@@ -412,7 +416,7 @@ func scanWeChat(text, label string) []Span {
 			continue
 		}
 		valueStart := cursor
-		for cursor < len(text) && isWeChatTokenByte(text[cursor]) {
+		for cursor < len(text) && isTokenByte(text[cursor]) {
 			cursor++
 		}
 		value := text[valueStart:cursor]
@@ -1266,7 +1270,7 @@ func isASCIILetter(c byte) bool {
 	return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z'
 }
 
-func isWeChatTokenByte(c byte) bool {
+func isTokenByte(c byte) bool {
 	return isASCIIWord(c) || c == '-'
 }
 
