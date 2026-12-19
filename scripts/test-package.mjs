@@ -94,6 +94,7 @@ try {
   }
 
   const uscc = makeUSCC("91330100MA2B7X8Y9")
+  const id15 = "110105" + "900101" + "001"
   const id18 = makeID18("11010519900101001")
   const vin = makeVIN("LSVAA4180D2123456")
   const imei = makeLuhn("86123456789012")
@@ -107,6 +108,7 @@ try {
   const twid = makeTWID("A12345678")
   const rulesText = [
     `信用代码 ${uscc}`,
+    `居民身份证号 ${id15}`,
     `身份证 ${id18}`,
     `车辆 ${plate}`,
     `座机 ${phone}`,
@@ -127,6 +129,7 @@ try {
   const rules = runDetector(rulesLauncher, installed, rulesArgs, [rulesText])
   const rulesExpected = [
     [uscc, "USCC"],
+    [id15, "ID_CARD"],
     [id18, "ID_CARD"],
     [plate, "PLATE"],
     [phone, "LANDLINE"],
@@ -152,6 +155,25 @@ try {
   if (!Array.isArray(categories) || categories.length === 0) fail("installed privacyRules has no categories")
   const manifestLabels = categories.map((category) => category.label)
   if (new Set(manifestLabels).size !== manifestLabels.length) fail("installed privacyRules has duplicate labels")
+  for (const language of ["zh", "en"]) {
+    const summary = rulesManifest.summary?.[language]
+    if (typeof summary !== "string" || !summary.trim()) fail(`privacyRules has no ${language} summary`)
+  }
+  for (const category of categories) {
+    for (const language of ["zh", "en"]) {
+      const name = category.name?.[language]
+      const summary = category.summary?.[language]
+      if (typeof name !== "string" || !name.trim()) fail(`${category.id} has no ${language} name`)
+      if (typeof summary !== "string" || !summary.trim()) fail(`${category.id} has no ${language} summary`)
+      if (!`${name} ${summary}`.split(/[^A-Z0-9_]+/).includes(category.label)) {
+        fail(`${category.id} does not show the record label ${category.label} in ${language}`)
+      }
+    }
+  }
+  const residentID = categories.find((category) => category.label === "ID_CARD")
+  if (residentID?.id !== "idcard" || residentID.name.zh !== "居民身份证号") {
+    fail("ID_CARD must match the 居民身份证号 switch")
+  }
   const expectedLabels = rulesExpected.map(([, label]) => label)
   for (const label of manifestLabels) {
     if (!expectedLabels.includes(label)) fail(`installed privacyRules label ${label} has no install-test probe`)
@@ -173,7 +195,7 @@ try {
   }
 
   console.log(`packed ${tarball} and ran ${hello.id}`)
-  console.log(`Verified ${first.length} model spans and ${manifestLabels.length} rule categories`)
+  console.log(`Verified ${first.length} model spans and ${manifestLabels.length} rule categories with Chinese and English label references`)
 } finally {
   await rm(work, { recursive: true, force: true })
 }

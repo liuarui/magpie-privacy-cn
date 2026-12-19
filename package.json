@@ -1,6 +1,6 @@
 {
   "name": "magpie-privacy-cn",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Offline Magpie plugin for Chinese identifiers, verification codes, API keys and access tokens.",
   "license": "MIT",
   "author": "liuarui",
@@ -71,53 +71,57 @@
         "--rules"
       ],
       "name": "Silencer",
+      "summary": {
+        "en": "Open a request in Insights → Masking to see all matches. Search Settings for a code like PLATE to find its switch.",
+        "zh": "在「观测 → 脱敏」点开请求查看全部命中。遇到 PLATE 等英文标签，可在设置中搜索标签找到对应开关。"
+      },
       "categories": [
         {
           "id": "uscc",
           "name": { "en": "Unified Social Credit Code", "zh": "统一社会信用代码" },
-          "summary": { "en": "18 characters, checksum validated", "zh": "18 位，含校验位" },
+          "summary": { "en": "USCC · 18 characters with a valid checksum", "zh": "USCC · 18 位，验证校验位" },
           "label": "USCC"
         },
         {
           "id": "idcard",
           "name": { "en": "Resident ID number", "zh": "居民身份证号" },
-          "summary": { "en": "15/18 digits, checksum validated", "zh": "15/18 位，含校验位" },
+          "summary": { "en": "ID_CARD · May appear as “ID numbers” in records. Accepts 15 or 18 characters and checks the final character of 18-character IDs.", "zh": "ID_CARD · 记录中可能显示为「身份证号」。支持 15 位和 18 位，18 位需通过校验。" },
           "label": "ID_CARD"
         },
         {
           "id": "hkid",
           "name": { "en": "Hong Kong Identity Card", "zh": "香港身份证" },
-          "summary": { "en": "With parentheses or a label, check digit validated", "zh": "带括号或明确标签，含校验位" },
+          "summary": { "en": "HKID · With parentheses or a label and a valid check digit", "zh": "HKID · 带括号或明确标签，验证校验位" },
           "label": "HKID"
         },
         {
           "id": "tw_id",
           "name": { "en": "Taiwan ID number", "zh": "台湾身份证 / 新式统一证号" },
-          "summary": { "en": "National ID or new ARC number, checksum validated", "zh": "国民身份证与新式居留证统一证号，含校验位" },
+          "summary": { "en": "TW_ID · National ID or new ARC number with a valid checksum", "zh": "TW_ID · 国民身份证与新式居留证统一证号，验证校验位" },
           "label": "TW_ID"
         },
         {
           "id": "plate",
           "name": { "en": "Vehicle plate", "zh": "车牌号" },
-          "summary": { "en": "Mainland China plates", "zh": "中国大陆车牌" },
+          "summary": { "en": "PLATE · Mainland China plates", "zh": "PLATE · 中国大陆车牌" },
           "label": "PLATE"
         },
         {
           "id": "landline",
           "name": { "en": "Landline", "zh": "座机" },
-          "summary": { "en": "Fixed-line number with area code", "zh": "含区号的固定电话" },
+          "summary": { "en": "LANDLINE · Fixed-line number with area code", "zh": "LANDLINE · 含区号的固定电话" },
           "label": "LANDLINE"
         },
         {
           "id": "email",
           "name": { "en": "Chinese email", "zh": "中文邮箱" },
-          "summary": { "en": "Email with a non-ASCII local part", "zh": "local part 含中文的邮箱" },
+          "summary": { "en": "EMAIL_CN · Email with a non-ASCII local part", "zh": "EMAIL_CN · @ 前含中文等非 ASCII 字符的邮箱" },
           "label": "EMAIL_CN"
         },
         {
           "id": "vin",
           "name": { "en": "Vehicle Identification Number", "zh": "车架号（VIN）" },
-          "summary": { "en": "17 characters, ISO 3779 check digit", "zh": "17 位，含校验位" },
+          "summary": { "en": "VIN · 17 characters, ISO 3779 check digit", "zh": "17 位，含校验位" },
           "label": "VIN"
         },
         {
@@ -135,7 +139,7 @@
         {
           "id": "otp",
           "name": { "en": "Verification code", "zh": "验证码" },
-          "summary": { "en": "SMS, dynamic and one-time codes", "zh": "短信、动态与一次性验证码" },
+          "summary": { "en": "OTP · SMS, dynamic and one-time codes", "zh": "OTP · 短信、动态与一次性验证码" },
           "label": "OTP"
         },
         {
@@ -146,8 +150,8 @@
         },
         {
           "id": "wechat",
-          "name": { "en": "WeChat ID", "zh": "微信" },
-          "summary": { "en": "WeChat and wxid identifiers", "zh": "微信与 wxid" },
+          "name": { "en": "WeChat ID", "zh": "微信号" },
+          "summary": { "en": "WECHAT_ID · WeChat and wxid identifiers", "zh": "WECHAT_ID · 微信号与 wxid" },
           "label": "WECHAT_ID"
         },
         {
@@ -159,13 +163,13 @@
         {
           "id": "travel_document",
           "name": { "en": "Travel document", "zh": "出入境证件" },
-          "summary": { "en": "Home Return Permit, Taiwan Compatriot Permit and mainland travel permits", "zh": "回乡证、台胞证及往来港澳台通行证" },
+          "summary": { "en": "TRAVEL_DOCUMENT · Home Return Permit, Taiwan Compatriot Permit and mainland travel permits", "zh": "TRAVEL_DOCUMENT · 回乡证、台胞证及往来港澳台通行证" },
           "label": "TRAVEL_DOCUMENT"
         },
         {
           "id": "api_key",
           "name": { "en": "API keys and tokens", "zh": "API 密钥与令牌" },
-          "summary": { "en": "GitHub, Sub2API, GitLab, npm, AI providers and more", "zh": "GitHub、Sub2API、GitLab、npm 和常见 AI 服务等" },
+          "summary": { "en": "API_KEY · GitHub, Sub2API, GitLab, npm, AI providers and more", "zh": "API_KEY · GitHub、Sub2API、GitLab、npm 和常见 AI 服务等" },
           "label": "API_KEY"
         }
       ]
