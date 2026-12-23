@@ -1,12 +1,14 @@
 # Silencer · Magpie 本地脱敏插件
 
-在本机识别证件、车牌、验证码和 API 密钥。检测器离线运行，处理完即丢弃输入。[English](README.md) · [npm](https://www.npmjs.com/package/magpie-privacy-cn)
+在本机识别证件、车牌、验证码、API 密钥和常见加密钱包材料。检测器离线运行，处理完即丢弃输入。[English](README.md) · [npm](https://www.npmjs.com/package/magpie-privacy-cn)
 
 ## 安装与更新
 
 1. 在 **插件 → 发现** 搜索 `magpie-privacy-cn`，安装并启用。已安装的用户在 **插件 → 已安装** 中检查更新，点击 **更新**。
 2. 进入 **设置 → 隐私**，打开 **脱敏个人信息**。要保护密钥时，也打开 **脱敏密钥**。
-3. 在 **Silencer** 分组打开所需分类，例如 **居民身份证号**、**车牌号**。打开分组总开关会启用全部分类。插件分类默认关闭。
+3. 在 **Silencer** 分组打开所需分类，例如 **居民身份证号**、**车牌号**、**加密钱包地址** 或 **加密私钥**。打开分组总开关会启用全部分类。插件分类默认关闭。
+
+插件会扫描提示词和请求字段中的已验证敏感片段。仅出现「钱包」「私钥」「系统提示词」等普通文字不会触发脱敏；地址、密钥或助记词必须符合严格格式，并满足必要的链或密钥上下文。
 
 以上步骤适用于 [Magpie v0.1.6690 起](https://github.com/yetone/magpie/issues/10262#issuecomment-7853236495) 和插件 v0.2.0 起，无需配置路径或切换本地模型。从旧版的本地模型切换到规则时，需手动开启分类。商城搜不到时，可用 `magpie plugin add magpie-privacy-cn` 安装。
 
@@ -51,8 +53,11 @@ Windows 示例为 `C:/Users/alex/.config/magpie/plugins/node_modules/magpie-priv
 | 车辆与设备 | 车牌、车架号（VIN）、IMEI、ICCID |
 | 验证与支付 | 验证码、银行卡安全码（CVV/CVC） |
 | API 密钥与令牌 | GitHub、Sub2API、GitLab、npm、OpenAI、Anthropic、OpenRouter、DeepSeek、Google、Hugging Face、Stripe 等常见格式 |
+| 加密钱包与密钥 | 校验 Bitcoin、Litecoin、Dogecoin、Tron、XRP、Tezos、Algorand、Stellar 和 Bech32 地址；识别带上下文的 Ethereum/EVM、Solana、TON、Aptos、Sui、NEAR、Monero 地址；支持 WIF、扩展私钥、明确标注的十六进制私钥、Stellar secret key、Solana keypair 数组和助记词 |
 
 Sub2API 支持默认密钥和管理员密钥。自定义密钥可写成 `SUB2API_API_KEY=…`。Magpie 内置规则也可能命中同一密钥。
+
+带校验位的地址可以不写标签直接识别。没有校验位的格式（例如全小写 EVM 地址或 Solana 公钥）必须在附近出现链名称或钱包上下文，以降低误判。十六进制私钥和助记词始终要求明确的私钥或助记词标签。
 
 ## 为什么提示 7 个「程序文件」？
 

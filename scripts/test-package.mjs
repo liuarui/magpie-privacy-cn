@@ -69,13 +69,23 @@ try {
   const email = "\u5f20\u4e09" + "@" + "qq.com"
   const github = "ghp_" + "Q7bC".repeat(9)
   const sub2api = "sk-" + "1a2b3c4d".repeat(8)
-  const text = `车辆 ${plate}；座机 ${phone}；邮箱 ${email}；GitHub ${github}；Sub2API ${sub2api}。`
+  const btc = "1BoatSLRHtKNngkdXEeobR76b53LETtpyT"
+  const evm = "0x742d35Cc6634C0532925a3b844Bc454e4438f44e"
+  const solana = "So11111111111111111111111111111111111111112"
+  const cryptoKey = "0x" + "ab".repeat(32)
+  const cryptoSeed = "alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima"
+  const text = `车辆 ${plate}；座机 ${phone}；邮箱 ${email}；GitHub ${github}；Sub2API ${sub2api}；BTC wallet ${btc}；Ethereum address ${evm}；Solana wallet ${solana}；Ethereum private key ${cryptoKey}；mnemonic ${cryptoSeed}。`
   const expected = [
     [plate, "account_number"],
     [phone, "private_phone"],
     [email, "private_address"],
     [github, "secret"],
     [sub2api, "secret"],
+    [btc, "secret"],
+    [evm, "secret"],
+    [solana, "secret"],
+    [cryptoKey, "secret"],
+    [cryptoSeed, "secret"],
   ]
 
   const legacy = runDetector(launcher, installed, [...legacyArgs, weights], [text, ""])
@@ -125,6 +135,11 @@ try {
     `台湾身份证：${twid}`,
     `GitHub ${github}`,
     `Sub2API ${sub2api}`,
+    `BTC wallet ${btc}`,
+    `Ethereum address ${evm}`,
+    `Solana wallet ${solana}`,
+    `Ethereum private key ${cryptoKey}`,
+    `mnemonic ${cryptoSeed}`,
   ].join("；")
   const rules = runDetector(rulesLauncher, installed, rulesArgs, [rulesText])
   const rulesExpected = [
@@ -146,6 +161,11 @@ try {
     [twid, "TW_ID"],
     [github, "API_KEY"],
     [sub2api, "API_KEY"],
+    [btc, "CRYPTO_ADDRESS"],
+    [evm, "CRYPTO_ADDRESS"],
+    [solana, "CRYPTO_ADDRESS"],
+    [cryptoKey, "CRYPTO_PRIVATE_KEY"],
+    [cryptoSeed, "CRYPTO_SEED"],
   ]
   const rulesFirst = rules.results[0]
   if (rulesFirst.length !== rulesExpected.length) {

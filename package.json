@@ -1,7 +1,7 @@
 {
   "name": "magpie-privacy-cn",
-  "version": "0.2.2",
-  "description": "Offline Magpie plugin for Chinese identifiers, verification codes, API keys and access tokens.",
+  "version": "0.3.0",
+  "description": "Offline Magpie plugin for Chinese identifiers, prompt secrets, crypto wallets, private keys, API keys and access tokens.",
   "license": "MIT",
   "author": "liuarui",
   "repository": {
@@ -18,6 +18,19 @@
     "privacy",
     "pii",
     "api-keys",
+    "crypto",
+    "cryptocurrency",
+    "wallet",
+    "private-key",
+    "mnemonic",
+    "bitcoin",
+    "ethereum",
+    "solana",
+    "tron",
+    "cosmos",
+    "cardano",
+    "stellar",
+    "xrp",
     "github",
     "sub2api",
     "china",
@@ -72,8 +85,8 @@
       ],
       "name": "Silencer",
       "summary": {
-        "en": "Open a request in Insights → Masking to see all matches. Search Settings for a code like PLATE to find its switch.",
-        "zh": "在「观测 → 脱敏」点开请求查看全部命中。遇到 PLATE 等英文标签，可在设置中搜索标签找到对应开关。"
+        "en": "Scans every prompt for verified private data, wallet addresses and key material. Open a request in Insights → Masking to see all matches. Search Settings for a label like CRYPTO_ADDRESS to find its switch.",
+        "zh": "每条提示词都会扫描已验证的个人信息、钱包地址和密钥材料，不会按普通提示词内容误判。可在「观测 → 脱敏」查看命中，并在设置中搜索 CRYPTO_ADDRESS 等标签找到开关。"
       },
       "categories": [
         {
@@ -171,6 +184,24 @@
           "name": { "en": "API keys and tokens", "zh": "API 密钥与令牌" },
           "summary": { "en": "API_KEY · GitHub, Sub2API, GitLab, npm, AI providers and more", "zh": "API_KEY · GitHub、Sub2API、GitLab、npm 和常见 AI 服务等" },
           "label": "API_KEY"
+        },
+        {
+          "id": "crypto_address",
+          "name": { "en": "Crypto wallet address", "zh": "加密钱包地址" },
+          "summary": { "en": "CRYPTO_ADDRESS · Checksummed Bitcoin-like, Bech32, Tron, XRP, Tezos, Algorand, Stellar and contextual EVM, Solana, TON and other chain addresses", "zh": "CRYPTO_ADDRESS · 校验 Bitcoin 类、Bech32、Tron、XRP、Tezos、Algorand、Stellar，以及带链上下文的 EVM、Solana、TON 等地址" },
+          "label": "CRYPTO_ADDRESS"
+        },
+        {
+          "id": "crypto_private_key",
+          "name": { "en": "Crypto private key", "zh": "加密私钥" },
+          "summary": { "en": "CRYPTO_PRIVATE_KEY · Explicitly labelled hex keys, WIF, extended private keys and Solana keypair arrays", "zh": "CRYPTO_PRIVATE_KEY · 明确标注的十六进制私钥、WIF、扩展私钥和 Solana keypair 数组" },
+          "label": "CRYPTO_PRIVATE_KEY"
+        },
+        {
+          "id": "crypto_seed",
+          "name": { "en": "Crypto mnemonic phrase", "zh": "加密助记词" },
+          "summary": { "en": "CRYPTO_SEED · Explicitly labelled 12, 15, 18, 21 or 24-word mnemonic phrases", "zh": "CRYPTO_SEED · 明确标注的 12、15、18、21 或 24 词助记词" },
+          "label": "CRYPTO_SEED"
         }
       ]
     },

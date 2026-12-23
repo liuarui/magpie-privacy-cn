@@ -558,6 +558,8 @@ func TestManifestMatchesRuleLabels(t *testing.T) {
 		labels.IMEI: "imei", labels.ICCID: "iccid", labels.OTP: "otp", labels.CVV: "cvv",
 		labels.WeChat: "wechat", labels.QQ: "qq", labels.TravelDocument: "travel_document",
 		labels.HKID: "hkid", labels.TWID: "tw_id", labels.APIKey: "api_key",
+		labels.CryptoAddress: "crypto_address", labels.CryptoKey: "crypto_private_key",
+		labels.CryptoSeed: "crypto_seed",
 	}
 	labelRE := regexp.MustCompile(`^[A-Z][A-Z0-9_]{0,23}$`)
 	idRE := regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,63}$`)

@@ -39,6 +39,9 @@ type Labels struct {
 	HKID           string
 	TWID           string
 	APIKey         string
+	CryptoAddress  string
+	CryptoKey      string
+	CryptoSeed     string
 }
 
 // LegacyLabels are the privacyModels names Magpie understands. Older Magpie
@@ -62,6 +65,9 @@ func LegacyLabels() Labels {
 		HKID:           LabelAccount,
 		TWID:           LabelAccount,
 		APIKey:         LabelSecret,
+		CryptoAddress:  LabelSecret,
+		CryptoKey:      LabelSecret,
+		CryptoSeed:     LabelSecret,
 	}
 }
 
@@ -84,6 +90,9 @@ func RuleLabels() Labels {
 		HKID:           "HKID",
 		TWID:           "TW_ID",
 		APIKey:         "API_KEY",
+		CryptoAddress:  "CRYPTO_ADDRESS",
+		CryptoKey:      "CRYPTO_PRIVATE_KEY",
+		CryptoSeed:     "CRYPTO_SEED",
 	}
 }
 
@@ -178,6 +187,7 @@ func (d *Detector) Scan(text string) []Span {
 	found = append(found, scanUnicodeEmails(text, d.labels.Email)...)
 	found = append(found, scanPlates(text, d.labels.Plate)...)
 	found = append(found, scanAPIKeys(text, d.labels.APIKey)...)
+	found = append(found, scanCrypto(text, d.labels.CryptoAddress, d.labels.CryptoKey, d.labels.CryptoSeed)...)
 	return choose(found)
 }
 
