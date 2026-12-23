@@ -84,7 +84,7 @@
         "--quiet",
         "--rules"
       ],
-      "name": "Silencer",
+      "name": "Silence 脱敏",
       "summary": {
         "en": "Install this to hide sensitive text before it reaches AI. It masks IDs, phone numbers, API keys, crypto wallets, private keys and mnemonic phrases. Enable the categories you need in Settings → Privacy.",
         "zh": "安装后，在提示词发送给 AI 前自动遮住身份证、手机号、API 密钥、加密钱包、私钥和助记词。到「设置 → 隐私」打开需要的分类。"
