@@ -1,7 +1,7 @@
 {
   "name": "magpie-privacy-cn",
-  "version": "0.3.0",
-  "description": "Offline Magpie plugin for Chinese identifiers, prompt secrets, crypto wallets, private keys, API keys and access tokens.",
+  "version": "0.3.1",
+  "description": "Magpie privacy plugin: automatically mask IDs, phone numbers, API keys, crypto wallets, private keys and mnemonic phrases before prompts reach AI. Install it, then enable categories in Settings → Privacy.",
   "license": "MIT",
   "author": "liuarui",
   "repository": {
@@ -85,8 +85,8 @@
       ],
       "name": "Silencer",
       "summary": {
-        "en": "Scans every prompt for verified private data, wallet addresses and key material. Open a request in Insights → Masking to see all matches. Search Settings for a label like CRYPTO_ADDRESS to find its switch.",
-        "zh": "每条提示词都会扫描已验证的个人信息、钱包地址和密钥材料，不会按普通提示词内容误判。可在「观测 → 脱敏」查看命中，并在设置中搜索 CRYPTO_ADDRESS 等标签找到开关。"
+        "en": "Install this to hide sensitive text before it reaches AI. It masks IDs, phone numbers, API keys, crypto wallets, private keys and mnemonic phrases. Enable the categories you need in Settings → Privacy.",
+        "zh": "安装后，在提示词发送给 AI 前自动遮住身份证、手机号、API 密钥、加密钱包、私钥和助记词。到「设置 → 隐私」打开需要的分类。"
       },
       "categories": [
         {

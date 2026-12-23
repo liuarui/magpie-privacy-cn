@@ -1,6 +1,6 @@
 # Silencer · Magpie 本地脱敏插件
 
-在本机识别证件、车牌、验证码、API 密钥和常见加密钱包材料。检测器离线运行，处理完即丢弃输入。[English](README.md) · [npm](https://www.npmjs.com/package/magpie-privacy-cn)
+安装这个 Magpie 脱敏插件，在提示词发送给 AI 前自动遮住敏感内容：证件、手机号、验证码、API 密钥、加密钱包、私钥和助记词。在 **设置 → 隐私** 打开需要的分类。检测器离线运行，处理完即丢弃输入。[English](README.md) · [npm](https://www.npmjs.com/package/magpie-privacy-cn)
 
 ## 安装与更新
 

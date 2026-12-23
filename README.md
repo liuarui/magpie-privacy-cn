@@ -2,7 +2,7 @@
 
 [中文配置指南](https://github.com/liuarui/magpie-privacy-cn/blob/main/README.zh-CN.md) · [npm](https://www.npmjs.com/package/magpie-privacy-cn)
 
-An offline [Magpie](https://github.com/yetone/magpie) plugin that identifies Chinese IDs, vehicle plates, verification codes, API keys and common cryptocurrency wallet material in prompts. It discards input after each scan.
+Install this [Magpie](https://github.com/yetone/magpie) privacy plugin to hide sensitive text before it reaches AI. It masks IDs, phone numbers, verification codes, API keys, crypto wallets, private keys and mnemonic phrases. Enable the categories you need in **Settings → Privacy**. The detector runs offline and discards input after each scan.
 
 ## Install or update
 
