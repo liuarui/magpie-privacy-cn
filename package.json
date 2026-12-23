@@ -1,6 +1,6 @@
 {
   "name": "magpie-privacy-cn",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Magpie privacy plugin: automatically mask IDs, phone numbers, API keys, crypto wallets, private keys and mnemonic phrases before prompts reach AI. Install it, then enable categories in Settings → Privacy.",
   "license": "MIT",
   "author": "liuarui",

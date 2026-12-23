@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 — 2026-12-23
+
+- Renamed the privacy rules display name to `Silence 脱敏`.
+- Kept the npm package identity unchanged so existing installations can update normally.
+
 ## 0.3.1 — 2026-12-23
 
 - Rewrote the marketplace description so the plugin's purpose is clear at a glance.
