@@ -21,6 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          registry-url: "https://registry.npmjs.org"
       - name: Use npm with trusted publishing
         run: npm install -g npm@11
       - name: Check the tag matches package.json
@@ -30,4 +31,6 @@ jobs:
       - run: npm run check
       - run: npm run check:install
       - name: Publish with provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --provenance --access public
